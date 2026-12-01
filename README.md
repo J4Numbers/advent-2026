@@ -6,4 +6,4 @@ My collection of snippets for https://adventofcode.com/ 2026 - which may or may 
 documented depending on the option in question.
 
 Languages included so far:
-* Typescript (day 1)
+* TypeScript (day 1)
