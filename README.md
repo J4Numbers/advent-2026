@@ -7,3 +7,4 @@ documented depending on the option in question.
 
 Languages included so far:
 * TypeScript (day 1)
+* Java (day 2)
