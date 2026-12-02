@@ -1,0 +1,44 @@
+{
+  "name": "aoc-2026-day-03",
+  "version": "1.0.0",
+  "description": "Day 3 of AoC 2026",
+  "keywords": [
+    "advent-of-code"
+  ],
+  "homepage": "https://github.com/j4numbers/advent-2026#readme",
+  "bugs": {
+    "url": "https://github.com/j4numbers/advent-2026/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/j4numbers/advent-2026.git"
+  },
+  "license": "0BSD",
+  "author": "J4Numbers <j4numbers@gmail.com>",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "quality:eslint": "biome check",
+    "test": "npm run quality:eslint && npm run test:unit",
+    "test:unit": "c8 --config .c8rc.json mocha --config test/.mocharc.mjs --check-leaks"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@types/yargs": "^17.0.35",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "sinon": "^22.1.0",
+    "sinon-chai": "^4.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "pino": "10.4.0",
+    "pino-pretty": "13.2.0",
+    "yargs": "^18.2.0"
+  }
+}
