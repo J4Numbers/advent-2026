@@ -5,6 +5,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
+import uk.j4numbers.adventofcode.day2.enums.LocationEnum;
 
 public class TestFileIO {
 
@@ -44,20 +45,23 @@ public class TestFileIO {
 
     @Test
     public void testReadingEmptyFileReturnsArrayOfOneLine() {
-        final List<String> expectedReturn = Collections.emptyList();
+        final List<LocationEnum> expectedReturn = Collections.emptyList();
         final String fileName = "src/test/resources/test-file-blank.txt";
 
-        final List<String> fileContents = classUnderTest.retrieveFile(fileName);
+        final List<LocationEnum> fileContents = classUnderTest.retrieveFile(fileName);
 
         Assertions.assertArrayEquals(fileContents.toArray(), expectedReturn.toArray());
     }
 
     @Test
     public void testReadingFileWithSeveralLinesReturnsTheirContents() {
-        final List<String> expectedReturn = List.of("hello world", "goodbye paradise");
+        final List<LocationEnum> expectedReturn = List.of(
+                LocationEnum.R, LocationEnum.O, LocationEnum.Y,
+                LocationEnum.G, LocationEnum.B, LocationEnum.V
+        );
         final String fileName = "src/test/resources/test-file-one.txt";
 
-        final List<String> fileContents = classUnderTest.retrieveFile(fileName);
+        final List<LocationEnum> fileContents = classUnderTest.retrieveFile(fileName);
 
         Assertions.assertArrayEquals(fileContents.toArray(), expectedReturn.toArray());
     }

@@ -7,7 +7,7 @@
     </Appenders>
 
     <Loggers>
-        <Root level="trace">
+        <Root level="${env:LOG_LEVEL:-info}">
             <AppenderRef ref="console" />
         </Root>
     </Loggers>
