@@ -9,4 +9,4 @@ The choice of programming language this year has been decided by picker wheel.
 
 Languages included so far:
 * TypeScript (day 1, 3)
-* Java (day 2)
+* Java (day 2, 4)

@@ -1,7 +1,6 @@
 package uk.j4numbers.adventofcode.day2.utils;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
