@@ -4,7 +4,7 @@
  */
 import * as fs from 'node:fs';
 
-import type { Identifier } from './types.js';
+import type { Coordinate } from './types.js';
 
 /**
  * Read a file from the file system and import all of its contents as recognised numbers.
@@ -12,15 +12,21 @@ import type { Identifier } from './types.js';
  * @param fileName The file to read from
  * @return A list of integers discovered on each new line within the provided file
  */
-export function exportIdentifiersFromFile(fileName: string): Identifier[] {
-  const numberList: Identifier[] = [];
+export function exportCoordinatesFromFile(fileName: string): Coordinate[] {
+  const coordinateList: Coordinate[] = [];
 
+  let tmpY = 0;
   const file = fs.readFileSync(fileName).toString('utf-8');
   file.split('\n').forEach((line) => {
-    if (/^\d+$/.test(line)) {
-      numberList.push(+line);
+    if (/^[.#]+$/.test(line)) {
+      for (let tmpX = 0; tmpX < line.length; ++tmpX) {
+        if (line[tmpX] === '#') {
+          coordinateList.push({ x: tmpX, y: tmpY });
+        }
+      }
     }
+    tmpY += 1;
   });
 
-  return numberList;
+  return coordinateList;
 }

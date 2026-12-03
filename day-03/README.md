@@ -4,6 +4,23 @@
 
 ## Part one
 
+We are given a grid puzzle input which describes a forest. A space in the grid can either be
+blank (`.`) or contain a tree (`#`). With this input, we must calculate the number of square
+boxes we can draw between trees.
+
+### Example
+
+Given the grid:
+
+```text
+#..#
+.##.
+.##.
+#..#
+```
+
+Two squares can be drawn on the outer edge, and on the inner four trees.
+
 ## Running this program
 
 This program requires that Node is installed (an `.nvmrc` file is provided against the current

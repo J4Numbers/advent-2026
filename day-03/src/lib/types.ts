@@ -2,13 +2,16 @@
  * A collection of types we are using or expecting within our puzzle input or workflow.
  */
 
-/** Puzzle safety for the type of data we're reading from the file */
-export type Identifier = number;
-
-/** Mapping type for identifiers against how often they occur within the input file */
-export type IdentifierOccurrenceMap = {
-  [key: Identifier]: number;
+/** Representation of a grid co-ordinate */
+export type Coordinate = {
+  x: number;
+  y: number;
 };
 
-/** Ordered type extension of the occurrence map where the first occurs the most in the file */
-export type OrderedIdentifierOccurrences = [string, number][];
+/** Collection of coordinates which make a square together */
+export type SquareSet = {
+  tl: Coordinate;
+  tr: Coordinate;
+  bl: Coordinate;
+  br: Coordinate;
+};
