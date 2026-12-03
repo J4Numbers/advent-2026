@@ -8,6 +8,9 @@ export type Coordinate = {
   y: number;
 };
 
+/** Naming convention to describe a journey */
+export type Vector = Coordinate;
+
 /** Collection of coordinates which make a square together */
 export type SquareSet = {
   tl: Coordinate;

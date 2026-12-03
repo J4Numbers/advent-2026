@@ -10,11 +10,12 @@ import type { Coordinate } from './types.js';
  * Read a file from the file system and import all of its contents as recognised numbers.
  *
  * @param fileName The file to read from
- * @return A list of integers discovered on each new line within the provided file
+ * @return A set of coordinates which are picked up from the puzzle input
  */
 export function exportCoordinatesFromFile(fileName: string): Coordinate[] {
   const coordinateList: Coordinate[] = [];
 
+  // Do a generic file walk to figure out the 0-indexed coordinates
   let tmpY = 0;
   const file = fs.readFileSync(fileName).toString('utf-8');
   file.split('\n').forEach((line) => {

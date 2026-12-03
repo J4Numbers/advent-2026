@@ -21,6 +21,56 @@ Given the grid:
 
 Two squares can be drawn on the outer edge, and on the inner four trees.
 
+## Part two
+
+The squares can now be rotated within the grid and we must discover all of those squares.
+
+The following are examples of possible rotations:
+
+```text
+#...#
+.....
+.....
+.....
+#...#
+
+.#...
+....#
+.....
+#....
+...#.
+
+..#..
+.....
+#...#
+.....
+..#..
+
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+```
+
+### Example
+
+Given the following grid:
+
+```text
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+```
+
+This now contains six squares - 5 aligned, and one rotated.
+
 ## Running this program
 
 This program requires that Node is installed (an `.nvmrc` file is provided against the current
@@ -35,5 +85,7 @@ To run the program against a given file, use the following:
 ```shell
 node src/app.js -i my/input/file/location.txt
 ```
+
+To run the program in rotate mode for part two, include the `--rotate` flag.
 
 An optional debug mode is also included, with can be triggered with the `--debug` flag.
