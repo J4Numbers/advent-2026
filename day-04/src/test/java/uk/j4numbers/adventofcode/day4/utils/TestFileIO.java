@@ -54,7 +54,10 @@ public class TestFileIO {
 
     @Test
     public void testReadingFileWithSeveralLinesReturnsTheirContents() {
-        final List<String> expectedReturn = List.of("roygbv");
+        final List<String> expectedReturn = List.of(
+                "rgbrgbrgbr", "?rv", "o??v???y",
+                "??bg?v??", "??b?????", "???"
+        );
         final String fileName = "src/test/resources/test-file-one.txt";
 
         final List<String> fileContents = classUnderTest.retrieveFile(fileName);
