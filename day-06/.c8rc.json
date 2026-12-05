@@ -1,0 +1,5 @@
+{
+  "reports-Dir": ".coverage/c8",
+  "all": true,
+  "include": "src/"
+}
