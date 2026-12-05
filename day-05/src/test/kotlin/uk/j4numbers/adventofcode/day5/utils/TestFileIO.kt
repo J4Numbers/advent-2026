@@ -5,7 +5,7 @@ import io.kotest.matchers.equals.shouldBeEqual
 import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 
-class FileIOTest: FunSpec ({
+class TestFileIO: FunSpec ({
     val classUnderTest = FileIO();
 
     test("Checking a file which does not exist returns false") {
@@ -34,7 +34,7 @@ class FileIOTest: FunSpec ({
 
     test("Reading a file should return its contents line-by-line") {
         val fileName = "src/test/resources/test-file-one.txt"
-        val expectedContents = listOf("Hello world", "Goodbye paradise")
+        val expectedContents = listOf("[9] [*9] [/2] [1->9] [oct] [bksp]")
 
         val discoveredList = classUnderTest.readFile(fileName)
 
