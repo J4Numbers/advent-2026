@@ -1,5 +1,8 @@
 package uk.j4numbers.adventofcode.day5.pojos
 
+/**
+ * The different types of instruction we have available for use
+ */
 enum class InstructionType {
     APPEND("append"),
     MULT("multiply"),
