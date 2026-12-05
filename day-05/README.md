@@ -59,6 +59,18 @@ The following are the distinct final values available after _at most_ `3` instru
 
 The sum of all of these numbers is `4268`
 
+## Part two
+
+Part two now asks for all possible 4-digit numbers which can be created with any button
+presses. There is no more limit at this point, and we are more interested in all the
+possible numbers in the search space from the given inputs.
+
+When a number would exceed 4 digits (i.e. `1000 + APPEND 1`) the instruction is ignored.
+
+### Example
+
+Given the previous example, the new sum of all distinct numbers is `35332647`
+
 ## Running this program
 
 This script uses Kotlin and requires compilation before it can be run:
