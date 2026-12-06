@@ -5,8 +5,10 @@
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 
+import { lookupCentreNode } from './lib/dijkstra.ts';
 import { exportLinesFromFile } from './lib/fileio.ts';
 import { Logger } from './lib/logger.ts';
+import { translateInputsToConnections } from './lib/utils.ts';
 
 const argsEngine = yargs(hideBin(process.argv));
 const args = argsEngine
@@ -34,3 +36,8 @@ log.logLine(`Looking up file at location ${args.input}...`);
 const inputLines = exportLinesFromFile(args.input);
 
 log.logLine(`Discovered ${inputLines.length} lines in puzzle input`);
+const nodeGraph = translateInputsToConnections(inputLines);
+log.logLine(`Discovered graph with ${nodeGraph.size} distinct nodes`);
+
+const centreNode = lookupCentreNode(nodeGraph);
+log.logLine(`Discovered centre node of ${centreNode.node} within the graph`);
