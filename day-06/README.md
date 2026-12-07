@@ -87,4 +87,11 @@ To run the program against a given file, use the following:
 node src/app.js -i my/input/file/location.txt
 ```
 
+To enable part two, the additional options of `-c <nodeId,x,y>` and `--seek <nodeId>` are
+available. An example of using them with part two is:
+
+```shell
+node src/app.js -i my/input/file/location.txt --seek 2026 -c 1,47,30 -c 2,29,59 -c 3,56,35
+```
+
 An optional debug mode is also included, with can be triggered with the `--debug` flag.

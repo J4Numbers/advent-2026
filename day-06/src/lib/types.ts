@@ -10,3 +10,8 @@ export type GraphNode = {
 export type GraphNodeMap = Map<number, GraphNode>;
 
 export type DijkstraDistances = Map<number, number>;
+
+export type GraphNodeCoords = {
+  node: number;
+  coordinates: [number, number];
+};

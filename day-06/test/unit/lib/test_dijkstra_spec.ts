@@ -1,43 +1,18 @@
 import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import {
+  calculateCoordinates,
   findNextNode,
-  getInitialNodes,
   lookupCentreNode,
   runDijkstra,
 } from '../../../src/lib/dijkstra.ts';
 import type {
   DijkstraDistances,
+  GraphNodeCoords,
   GraphNodeMap,
 } from '../../../src/lib/types.ts';
 
 describe('The dijkstra algorithm puzzle solver', () => {
-  describe('calculating the initial starting node set', () => {
-    it('Should return the four corner nodes in a grid', () => {
-      const inputGraph: GraphNodeMap = new Map([
-        [1, { node: 1, connections: [2, 4] }],
-        [2, { node: 2, connections: [1, 3, 5] }],
-        [3, { node: 3, connections: [2, 6] }],
-        [4, { node: 4, connections: [1, 5, 7] }],
-        [5, { node: 5, connections: [2, 4, 6, 8] }],
-        [6, { node: 6, connections: [3, 5, 9] }],
-        [7, { node: 7, connections: [4, 8] }],
-        [8, { node: 8, connections: [7, 5, 9] }],
-        [9, { node: 9, connections: [6, 8] }],
-      ]);
-      const expectedNodes = [
-        { node: 1, connections: [2, 4] },
-        { node: 3, connections: [2, 6] },
-        { node: 7, connections: [4, 8] },
-        { node: 9, connections: [6, 8] },
-      ];
-
-      const initialNodes = getInitialNodes(inputGraph);
-
-      expect(initialNodes).to.deep.equal(expectedNodes);
-    });
-  });
-
   describe('Looking up the next node to run from', () => {
     it('Should start from the lowest distance in the unseen node list', () => {
       const unseenNodes = [1, 2, 3, 4];
@@ -167,6 +142,37 @@ describe('The dijkstra algorithm puzzle solver', () => {
       const discoveredNode = lookupCentreNode(inputGraph);
 
       expect(discoveredNode).to.deep.equal(expectedNode);
+    });
+  });
+
+  describe('Looking up coordinates of a given node', () => {
+    it('Should return the coordinates of a given node on request', () => {
+      const inputGraph: GraphNodeMap = new Map([
+        [1, { node: 1, connections: [2, 4] }],
+        [2, { node: 2, connections: [1, 3, 5] }],
+        [3, { node: 3, connections: [2, 6] }],
+        [4, { node: 4, connections: [1, 5, 7] }],
+        [5, { node: 5, connections: [2, 4, 6, 8] }],
+        [6, { node: 6, connections: [3, 5, 9] }],
+        [7, { node: 7, connections: [4, 8] }],
+        [8, { node: 8, connections: [7, 5, 9] }],
+        [9, { node: 9, connections: [6, 8] }],
+      ]);
+      const knownCoordinates: GraphNodeCoords[] = [
+        { node: 4, coordinates: [11, 20] },
+        { node: 3, coordinates: [10, 22] },
+        { node: 7, coordinates: [12, 20] },
+      ];
+      const seekNode = 9;
+      const expectedCoordinates = { node: 9, coordinates: [12, 22] };
+
+      const discoveredCoordinates = calculateCoordinates(
+        inputGraph,
+        knownCoordinates,
+        seekNode,
+      );
+
+      expect(discoveredCoordinates).to.deep.equal(expectedCoordinates);
     });
   });
 });

@@ -1,9 +1,15 @@
 import { Logger } from './logger.ts';
-import type { DijkstraDistances, GraphNode, GraphNodeMap } from './types.ts';
-
-export function getInitialNodes(nodeMap: GraphNodeMap): GraphNode[] {
-  return [...nodeMap.values()].filter((node) => node.connections.length === 2);
-}
+import type {
+  DijkstraDistances,
+  GraphNode,
+  GraphNodeCoords,
+  GraphNodeMap,
+} from './types.ts';
+import {
+  collectWallNodes,
+  discoverTopLeftWalls,
+  getInitialNodes,
+} from './utils.ts';
 
 export function findNextNode(
   unvisitedNodes: number[],
@@ -61,7 +67,9 @@ export function lookupCentreNode(nodeMap: GraphNodeMap): GraphNode {
   const log = Logger.Instance();
   const cornerNodes = getInitialNodes(nodeMap);
 
-  log.debugLine(`Discovered initial nodes of ${cornerNodes} to start the search from`);
+  log.debugLine(
+    `Discovered initial nodes of ${cornerNodes} to start the search from`,
+  );
 
   const graphs = cornerNodes.map((cornerNode) =>
     runDijkstra(cornerNode.node, nodeMap),
@@ -91,4 +99,63 @@ export function lookupCentreNode(nodeMap: GraphNodeMap): GraphNode {
     );
   }
   return nodeMap.get(centreCandidates[0]);
+}
+
+export function calculateCoordinates(
+  nodeMap: GraphNodeMap,
+  knownCoords: GraphNodeCoords[],
+  nodeToSeek: number,
+): GraphNodeCoords {
+  const log = Logger.Instance();
+  const dijkstraMap = new Map<number, DijkstraDistances>();
+  const wallNodes = collectWallNodes(nodeMap);
+  knownCoords.forEach((coord) => {
+    dijkstraMap.set(coord.node, runDijkstra(coord.node, nodeMap));
+  });
+  dijkstraMap.set(nodeToSeek, runDijkstra(nodeToSeek, nodeMap));
+  const wallDistances = new Map<number, number[]>();
+
+  knownCoords.forEach((coord) => {
+    const localDistances = [];
+    for (let i = 0; i < wallNodes.length; ++i) {
+      const shortestDistanceToWall = Math.min(
+        ...wallNodes[i].map((nodeId) =>
+          dijkstraMap.get(coord.node)?.get(nodeId),
+        ),
+      );
+      log.debugLine(
+        `Node ${coord.node} (${JSON.stringify(coord.coordinates)}) :: Shortest distance to wall ${i} was ${shortestDistanceToWall}`,
+      );
+      localDistances.push(shortestDistanceToWall);
+    }
+    wallDistances.set(coord.node, localDistances);
+  });
+
+  const seekDistances = [];
+  for (let i = 0; i < wallNodes.length; ++i) {
+    const shortestDistanceToWall = Math.min(
+      ...wallNodes[i].map((nodeId) => dijkstraMap.get(nodeToSeek)?.get(nodeId)),
+    );
+    log.debugLine(
+      `Node ${nodeToSeek} :: Shortest distance to wall ${i} was ${shortestDistanceToWall}`,
+    );
+    seekDistances.push(shortestDistanceToWall);
+  }
+  wallDistances.set(nodeToSeek, seekDistances);
+
+  const [leftWall, topWall] = discoverTopLeftWalls(knownCoords, wallDistances);
+  const leftX =
+    knownCoords[0]?.coordinates[0] -
+    wallDistances.get(knownCoords[0]?.node)[leftWall];
+  const topY =
+    knownCoords[0]?.coordinates[1] -
+    wallDistances.get(knownCoords[0]?.node)[topWall];
+
+  return {
+    node: nodeToSeek,
+    coordinates: [
+      leftX + wallDistances.get(nodeToSeek)[leftWall],
+      topY + wallDistances.get(nodeToSeek)[topWall],
+    ],
+  };
 }
