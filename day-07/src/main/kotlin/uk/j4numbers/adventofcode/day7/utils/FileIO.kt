@@ -32,7 +32,7 @@ class FileIO {
         val readLines = ArrayList<String>()
 
         if (testFileExists(inputFile)) {
-            logger.debug { "Reading $inputFile..." };
+            logger.debug { "Reading $inputFile..." }
             val inputStream: InputStream = File(inputFile).inputStream()
 
             inputStream.bufferedReader().forEachLine { line ->

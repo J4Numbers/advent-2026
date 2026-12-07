@@ -13,7 +13,7 @@ val logger = KotlinLogging.logger {}
  * Basic function to set up expectations for any inbound args this program needs
  */
 fun testArgs(args: Array<String>) {
-    require(args.size > 1) { "Number of arguments must be at least 2." };
+    require(args.size > 1) { "Number of arguments must be at least 2." }
     require(File(args[0]).exists()) { "Please provide a file that exists" }
 }
 
@@ -21,15 +21,15 @@ fun testArgs(args: Array<String>) {
  * Main entrypoint for the puzzle runner
  */
 fun main(args: Array<String>) {
-    testArgs(args);
+    testArgs(args)
 
-    val fileParser = FileIO();
+    val fileParser = FileIO()
 
-    val fileContents = fileParser.readFile(args[0]);
+    val fileContents = fileParser.readFile(args[0])
     logger.info { "Discovered ${fileContents.size} lines in the input file" }
 
-    val puzzleTranslator = PuzzleTranslate();
-    val criticalPath = CriticalPath();
+    val puzzleTranslator = PuzzleTranslate()
+    val criticalPath = CriticalPath()
 
     val instructionSet = puzzleTranslator.translatePuzzleInputsToAbstractCoordinates(fileContents)
     logger.info { "Discovered ${instructionSet.size} instructions in input file" }

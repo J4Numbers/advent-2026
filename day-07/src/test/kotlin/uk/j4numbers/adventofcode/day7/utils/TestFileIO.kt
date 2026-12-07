@@ -6,7 +6,7 @@ import io.kotest.matchers.booleans.shouldBeFalse
 import io.kotest.matchers.booleans.shouldBeTrue
 
 class TestFileIO: FunSpec ({
-    val classUnderTest = FileIO();
+    val classUnderTest = FileIO()
 
     test("Checking a file which does not exist returns false") {
         val fileName = "src/test/resources/missing.txt"
