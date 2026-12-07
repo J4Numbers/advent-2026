@@ -11,3 +11,4 @@ Languages included so far:
 * TypeScript (day 1, 3, 6)
 * Java (day 2, 4)
 * Kotlin (day 5)
+* Rust (day 8)
