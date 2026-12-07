@@ -77,13 +77,15 @@ This script uses Kotlin and requires compilation before it can be run:
 
 ```shell
 mvn clean package
-java -jar <program> input.txt
+java -jar <program> input.txt <total|limit> [limitCount]
 ```
+
+Where `limit 3` will run the first part of the program, and `total` will run part two.
 
 To enable debug logging, please provide the additional option of -Dlog.level=debug, i.e.:
 
 ```shell
-java -Dlog.level=debug -jar <program> input.txt
+java -Dlog.level=debug -jar <program> input.txt <total|limit> [limitCount]
 ```
 
 A test package has been provided which can be run with:
