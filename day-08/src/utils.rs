@@ -16,7 +16,7 @@ pub(crate) fn translate_input_file_to_puzzle_object(input_lines: Vec<String>) ->
             password_details.seed = c.get(1).map_or("0", |m| m.as_str()).to_string()
         });
         pwd_start_regex.captures_iter(&*line).for_each(|c| {
-            password_details.start_idx = c.get(1).map_or("0", |m| m.as_str()).parse::<u64>().unwrap()
+            password_details.start_idx = c.get(1).map_or("0", |m| m.as_str()).parse::<u64>().unwrap() - 1
         });
         pwd_len_regex.captures_iter(&*line).for_each(|c| {
             password_details.pwd_length = c.get(1).map_or("0", |m| m.as_str()).parse::<u64>().unwrap()
@@ -38,7 +38,7 @@ mod tests {
         ];
         let expected_details = PasswordDetails{
             seed: "abcdef".to_string(),
-            start_idx: 10,
+            start_idx: 9,
             pwd_length: 10,
         };
 
