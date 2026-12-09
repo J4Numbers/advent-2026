@@ -2,6 +2,8 @@ extern crate pretty_env_logger;
 
 mod fileio;
 mod objects;
+mod puzzle;
+mod utils;
 
 use std::env;
 use clap::Parser;
@@ -26,5 +28,11 @@ fn main() {
 
     log::info!(
         "Found {:?} lines in our file",
-        file_contents.lines.len());
+        file_contents.len());
+
+    let password_details = utils::translate_input_file_to_puzzle_object(file_contents);
+    let discovered_password = puzzle::execute_password_fetch(password_details);
+    log::info!(
+        "Discovered password :: {:?}",
+        discovered_password);
 }

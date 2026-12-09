@@ -2,8 +2,6 @@ use std::io;
 use std::fs::File;
 use std::io::BufRead;
 use std::path::Path;
-use regex::Regex;
-use crate::objects::{FileContents};
 
 /// Read a given file in according some basic rules, splitting it into different lines
 /// as long as each line matches a given regex pattern.
@@ -11,18 +9,16 @@ use crate::objects::{FileContents};
 /// # Arguments
 ///
 /// * `file_loc` - The path location to the file that we're reading in
-pub(crate) fn read_file<'h, P: std::convert::AsRef<Path>>(file_loc: P) -> FileContents {
-    let mut file_contents = FileContents{
-        lines: vec![],
-    };
+pub(crate) fn read_file<'h, P: std::convert::AsRef<Path>>(file_loc: P) -> Vec<String> {
+    let mut ret_lines = vec![];
     if let Ok(lines) = read_lines(file_loc) {
         for test_line in lines {
             if let Ok(line) = test_line {
-                file_contents.lines.push(line)
+                ret_lines.push(String::from(line));
             }
         }
     }
-    file_contents
+    ret_lines
 }
 
 /// Scan in all the lines of a given file, splitting them apart on newline and returning the
@@ -43,16 +39,16 @@ mod tests {
     #[test]
     fn read_file_returns_correct_expectations() {
         let discovered_lines = read_file("test/files/test-file-1.txt");
-        assert_eq!(discovered_lines, FileContents{
-            lines: vec![],
-        })
+        assert_eq!(discovered_lines, vec![
+            "Seed: abcde",
+            "Password start: 60",
+            "Password length: 8",
+        ])
     }
 
     #[test]
     fn test_read_unaligned_file_returns_correct_expectations() {
         let discovered_lines = read_file("test/files/test-file-blank.txt");
-        assert_eq!(discovered_lines, FileContents{
-            lines: vec![],
-        })
+        assert_eq!(discovered_lines, vec![] as Vec<String>)
     }
 }
